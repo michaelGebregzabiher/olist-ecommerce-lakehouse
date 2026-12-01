@@ -1,23 +1,22 @@
 # Olist E-Commerce Lakehouse
 
-An end-to-end Data Engineering portfolio project built with Databricks, PySpark, Delta Lake, Unity Catalog and GitHub Actions.
+Ein End-to-End-Data-Engineering-Portfolioprojekt, das mit Databricks, PySpark, Delta Lake, Unity Catalog und GitHub Actions erstellt wurde.
 
-## Overview
-Transforms the public Brazilian Olist e-commerce dataset into trusted
-analytical tables using the Medallion Architecture (Bronze, Silver, Gold).
+## Übersicht
+Wandelt den öffentlichen brasilianischen Olist-E-Commerce-Datensatz in einen vertrauenswürdigen Datensatz um Analysetabellen mit der Medallion-Architektur (Bronze, Silber, Gold).
 
-## Business questions
-Daily revenue, top products, repeat customers, order-to-delivery time.
+## Geschäftsfragen
+Tagesumsatz, Top-Produkte, Stammkunden, Zeit von der Bestellung bis zur Lieferung.
 
-## Architecture
-See docs/architecture.md (diagram added in the final phase).
+## Architektur
+Siehe docs/architecture.md (Diagramm in der letzten Phase hinzugefügt).
 
-## Data
-The dataset is not stored in this repository. See docs/data_acquisition.md.
+## Daten
+Der Datensatz wird nicht in diesem Repository gespeichert. Siehe docs/data_acquisition.md.
 
-## Free Edition notes
-Serverless-only compute, limited concurrent job tasks and restricted outbound
-internet access. Design decisions that follow from this are documented in docs/.
+## Notizen zur Free Edition
+Nur serverlose Datenverarbeitung, begrenzte gleichzeitige Auftragsaufgaben und eingeschränkter ausgehender Datenverkehr
+Internetzugang. Daraus resultierende Designentscheidungen sind in docs/ dokumentiert.
 
 Python 3.11 habe ich nur übernommen, weil es in deiner ursprünglichen Liste als erledigt stand – nicht, weil es für den nächsten Schritt erforderlich ist. Wenn die dokumentierte Python-Version kein relevanter Projekt-Meilenstein ist, können wir den Punkt weglassen.
 
@@ -37,4 +36,3 @@ Die `databricks.yml` ist bereits für Development konfiguriert. Daher sollte der
 - [ ] Automated CD deployment implemented
 - [ ] Extend the Databricks Asset Bundle configuration for staging and production
 ```
-
