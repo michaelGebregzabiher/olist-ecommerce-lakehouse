@@ -1,7 +1,3 @@
-# notebooks/projekt_setup.py
-# Einmaliges Setup für olist-ecommerce-lakehouse (lokal ausführen):
-#   python notebooks/projekt_setup.py
-
 from databricks.connect import DatabricksSession
 
 spark = DatabricksSession.builder.serverless().getOrCreate()
@@ -32,3 +28,5 @@ sample = spark.table("dev_olistcatalog.dev_olistschema.orders_sample").count()
 print(f"Prod bronze_orders:   {full} Zeilen")
 print(f"Dev  orders_sample:   {sample} Zeilen")
 print("Setup abgeschlossen")
+
+#   python notebooks/projekt_setup.py
