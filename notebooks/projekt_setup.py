@@ -1,24 +1,34 @@
-spark.sql("USE olistcatalog.olistschema")
-spark.sql("SELECT current_catalog(), current_schema()").show()
+# notebooks/projekt_setup.py
+# Einmaliges Setup für olist-ecommerce-lakehouse (lokal ausführen):
+#   python notebooks/projekt_setup.py
 
-#Das ist nur ein Beispielcode, wenn ich von meinem Terminal commandieren will, sonst werde ich die Run with Databricks connect verwenden.
-#was ist und was macht?: um eine Verbindung zu Databricks herzustellen und die aktuelle Katalog- und Schema-Informationen anzuzeigen. Der Code verwendet die Databricks Connect-Bibliothek, um eine Spark-Sitzung zu erstellen und SQL-Abfragen auszuführen.
-# from databricks.connect import DatabricksSession
+from databricks.connect import DatabricksSession
 
-# spark = (
-#     DatabricksSession.builder
-#     .serverless()
-#     .profile("DEFAULT")
-#     .getOrCreate()
-# )
+spark = DatabricksSession.builder.serverless().getOrCreate()
 
-# print("Spark version:", spark.version)
+print("Spark version:", spark.version)
+print("Databricks connection successful!")
+spark.sql("SELECT current_catalog(), current_schema()").show(truncate=False)
 
-# print("Databricks connection successful!")
+spark.sql("CREATE CATALOG IF NOT EXISTS dev_olistcatalog")
+spark.sql("CREATE SCHEMA IF NOT EXISTS dev_olistcatalog.dev_olistschema")
+print("Dev-Catalog/Schema bereit: dev_olistcatalog.dev_olistschema")
 
-# spark.sql("SELECT current_catalog(), current_schema()").show(
-#     truncate=False
-# )
+df = (
+    spark.read
+    .option("header", "true")
+    .option("inferSchema", "true")
+    .csv("/Volumes/olistcatalog/olistschema/myfiles/olist_orders_dataset.csv")
+)
+df.write.mode("overwrite").saveAsTable("olistcatalog.olistschema.bronze_orders")
+print("Prod-Tabelle erstellt: olistcatalog.olistschema.bronze_orders")
 
-#using Bash command to run the test script:
-# python test_databricks_connection.py
+df.sample(withReplacement=False, fraction=0.2, seed=42) \
+  .write.mode("overwrite").saveAsTable("dev_olistcatalog.dev_olistschema.orders_sample")
+print("Dev-Sample-Tabelle erstellt: dev_olistcatalog.dev_olistschema.orders_sample")
+
+full = spark.table("olistcatalog.olistschema.bronze_orders").count()
+sample = spark.table("dev_olistcatalog.dev_olistschema.orders_sample").count()
+print(f"Prod bronze_orders:   {full} Zeilen")
+print(f"Dev  orders_sample:   {sample} Zeilen")
+print("Setup abgeschlossen")
