@@ -226,3 +226,7 @@ __marimo__/
 myvenv/
 
 .databricks
+# data folder
+dat/**
+!data/**/
+!**/.gitkeep/
