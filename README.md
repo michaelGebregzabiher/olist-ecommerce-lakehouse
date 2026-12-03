@@ -27,7 +27,7 @@ Die `databricks.yml` ist bereits für Development konfiguriert. Daher sollte der
 - [x] Repository structure created
 - [x] Local development environment connected to the serverless Databricks workspace
 - [x] Databricks Asset Bundle configured for development
-- [x] Local CSV ingestion implemented
+<!-- - [x] Local CSV ingestion implemented -->
 - [ ] Local transformation tests with pytest
 - [ ] GitHub Actions CI stabilized
 - [ ] Unity Catalog volumes configured
