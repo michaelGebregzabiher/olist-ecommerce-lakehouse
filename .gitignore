@@ -226,7 +226,8 @@ __marimo__/
 myvenv/
 
 .databricks
-# data folder
+
+# Alle Dateien in data (wie olist_orders_dataset.csv) werden ignoriert, aber die Ordner und die .gitkeep-Datei bleiben für Git sichtbar.
 dat/**
 !data/**/
 !**/.gitkeep/

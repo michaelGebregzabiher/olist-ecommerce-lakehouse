@@ -15,8 +15,7 @@ Siehe docs/architecture.md (Diagramm in der letzten Phase hinzugefügt).
 Der Datensatz wird nicht in diesem Repository gespeichert. Siehe docs/data_acquisition.md.
 
 ## Notizen zur Free Edition
-Nur serverlose Datenverarbeitung, begrenzte gleichzeitige Auftragsaufgaben und eingeschränkter ausgehender Datenverkehr
-Internetzugang. Daraus resultierende Designentscheidungen sind in docs/ dokumentiert.
+serverlose Datenverarbeitung, begrenzte gleichzeitige Auftragsaufgaben. Daraus resultierende Designentscheidungen sind in docs/ dokumentiert.
 
 Python 3.11 habe ich nur übernommen, weil es in deiner ursprünglichen Liste als erledigt stand – nicht, weil es für den nächsten Schritt erforderlich ist. Wenn die dokumentierte Python-Version kein relevanter Projekt-Meilenstein ist, können wir den Punkt weglassen.
 
