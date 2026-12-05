@@ -1,21 +1,66 @@
 import sys
+import time
 from pathlib import Path
 
 from olist_pipeline.config import get_spark
 
+QUERY_KEYWORDS = ("SELECT", "WITH", "SHOW", "DESCRIBE")
 
-def split_statements(text: str) -> list[str]:
-    """Remove comment lines and split on semicolons (simple, no ';' inside strings)."""
-    lines = [line for line in text.splitlines() if not line.strip().startswith("--")]
-    return [s.strip() for s in "\n".join(lines).split(";") if s.strip()]
+
+def split_statements(text: str) -> list[tuple[str, str]]:
+    """Return (label, statement) pairs.
+
+    A statement ends with ';' at the end of a line. The label is the first
+    comment line directly above it, otherwise the first line of the statement.
+    """
+    result: list[tuple[str, str]] = []
+    comments: list[str] = []
+    current: list[str] = []
+
+    def finish() -> None:
+        nonlocal current, comments
+        statement = "\n".join(current).strip().rstrip(";").strip()
+        if statement:
+            label = comments[0] if comments else statement.splitlines()[0]
+            result.append((label[:80], statement))
+        current, comments = [], []
+
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("--"):
+            if not current:
+                comments.append(stripped.lstrip("-").strip())
+            continue
+        if not stripped:
+            if not current:
+                comments = []
+            continue
+        current.append(line)
+        if stripped.endswith(";"):
+            finish()
+
+    if current:  # last statement without a closing ';'
+        finish()
+    return result
+
+
+def returns_rows(statement: str) -> bool:
+    return statement.lstrip("( \n").upper().startswith(QUERY_KEYWORDS)
 
 
 def main(path: str) -> None:
     spark = get_spark()
     statements = split_statements(Path(path).read_text(encoding="utf-8"))
-    for i, statement in enumerate(statements, start=1):
-        print(f"[{i}/{len(statements)}] {statement.splitlines()[0][:80]}")
-        spark.sql(statement)
+    for i, (label, statement) in enumerate(statements, start=1):
+        print(f"[{i}/{len(statements)}] {label}", flush=True)
+        start = time.perf_counter()
+        try:
+            result = spark.sql(statement)
+            if returns_rows(statement):
+                result.show(n=100, truncate=False)
+        except Exception as exc:
+            sys.exit(f"Statement {i} failed: {label}\n{exc}")
+        print(f"    done in {time.perf_counter() - start:.1f}s", flush=True)
     print("Done.")
 
 
