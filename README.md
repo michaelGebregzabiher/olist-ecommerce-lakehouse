@@ -28,7 +28,7 @@ Die `databricks.yml` ist bereits für Development konfiguriert. Daher sollte der
 - [x] Local development environment connected to the serverless Databricks workspace
 - [x] Source CSV ingestion implemented: original data in PROD and sampled data in DEV.
 - [x] Databricks Asset Bundle configured for development
-- [ ] Data Exploration
+- [x] source and sample Data Exploration
 - [ ] Local transformation tests with pytest
 - [ ] GitHub Actions CI stabilized
 - [ ] Unity Catalog volumes configured

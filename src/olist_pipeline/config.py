@@ -16,7 +16,7 @@ BRONZE_SCHEMA = "bronze"
 SILVER_SCHEMA = "silver"
 GOLD_SCHEMA = "gold"
 
-# The raw CSV files exist only in the prod catalog (dev has no volume).
+# The raw CSV files exist only in the prod catalog (dev has no volume). d.h in the dev are in form of tables which are sampled from source files in prod. The path is relative to the volume mounted in the prod cluster.
 RAW_FILES_PATH = "/Volumes/olistcatalog/source/myfiles"
 
 
