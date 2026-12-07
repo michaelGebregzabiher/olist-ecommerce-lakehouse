@@ -17,9 +17,9 @@ Der Datensatz wird nicht in diesem Repository gespeichert. Siehe docs/data_acqui
 ## Notizen zur Free Edition
 serverlose Datenverarbeitung, begrenzte gleichzeitige Auftragsaufgaben. Daraus resultierende Designentscheidungen sind in docs/ dokumentiert.
 
-Python 3.11 habe ich nur übernommen, weil es in deiner ursprünglichen Liste als erledigt stand – nicht, weil es für den nächsten Schritt erforderlich ist. Wenn die dokumentierte Python-Version kein relevanter Projekt-Meilenstein ist, können wir den Punkt weglassen.
+Python 3.12 wird als kompatible Version für Databricks Connect (serverles compute version 4) verwendet.
 
-Die `databricks.yml` ist bereits für Development konfiguriert. Daher sollte der Fortschritt so aussehen:
+Die databricks.yml ist bereits für Development konfiguriert. Der aktuelle Fortschritt wird gerade aufgebaut…
 
 ```markdown
 ## Project Progress
