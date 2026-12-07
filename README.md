@@ -24,15 +24,16 @@ Die databricks.yml ist bereits für Development konfiguriert. Der aktuelle Forts
 ```markdown
 ## Project Progress
 
-- [x] Repository structure created
-- [x] Local development environment connected to the serverless Databricks workspace
-- [x] Source CSV ingestion implemented: original data in PROD and sampled data in DEV.
-- [x] Databricks Asset Bundle configured for development
-- [x] source and sample Data Exploration
-- [ ] Local transformation tests with pytest
-- [ ] GitHub Actions CI stabilized
-- [ ] Unity Catalog volumes configured
-- [ ] Bronze, Silver, and Gold tables created
-- [ ] Automated CD deployment implemented
-- [ ] Extend the Databricks Asset Bundle configuration for staging and production
+- [x] Repository-Struktur erstellt
+- [x] Lokale Entwicklungsumgebung mit dem serverlosen Databricks-Workspace verbunden
+- [x] Ingestion der Quell-CSVs implementiert: Originaldaten in PROD und Stichprobendaten (Sampled Data) in DEV
+- [x] Databricks Asset Bundle für Development konfiguriert
+- [x] Unity Catalog Volumes konfiguriert
+- [x] Bronze-, Silver- und Gold-Tabellen erstellt
+- [x] Datenexploration der Quell- und Stichprobendaten durchgeführt
+- [ ] Lokale Transformationstests mit pytest
+- [ ] GitHub Actions CI stabilisiert
+- [ ] Automatisiertes CD-Deployment implementiert
+- [ ] Konfiguration des Databricks Asset Bundles für Staging und Production erweitert
+
 ```
