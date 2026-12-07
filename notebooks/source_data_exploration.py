@@ -12,7 +12,7 @@ from olist_pipeline.config import get_spark
 spark = get_spark()
 print("Spark version:", spark.version)
 
-VOLUME_PATH = "/Volumes/olistcatalog/source/myfiles"
+VOLUME_PATH = from olist_pipeline.config import RAW_FILES_PATH
 
 # COMMAND ----------
 
