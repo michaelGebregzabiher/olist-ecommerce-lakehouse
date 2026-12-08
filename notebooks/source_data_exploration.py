@@ -57,3 +57,28 @@ for csv_name in csv_names:
     print(f"\n{csv_name}  ({len(df.columns)} columns)")
     for name, dtype in df.dtypes:
         print(f"  {name:<{width}}  {dtype}")
+
+# COMMAND ----------
+
+
+# spark = get_spark()
+
+# FILE_PATH = "/Volumes/olistcatalog/source/myfiles/olist_customers_dataset.csv"
+
+# # --- File-level metadata ---
+# info = dbutils.fs.ls(FILE_PATH)[0]
+# size_mb = info.size / 1024**2
+# print(f"File          : {info.path}")
+# print(f"Size          : {info.size:,} bytes ({size_mb:.2f} MB)")
+# print(f"Modified      : {info.modificationTime}")
+
+# # --- Schema and content metadata ---
+# df = spark.read.csv(FILE_PATH, header=True, inferSchema=True)
+
+# print(f"\nRows          : {df.count():,}")
+# print(f"Columns       : {len(df.columns)}")
+# print("\nSchema:")
+# df.printSchema()
+
+# print("\nColumn summary:")
+# df.summary().show(truncate=40)

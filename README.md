@@ -12,7 +12,7 @@ Tagesumsatz, Top-Produkte, Stammkunden, Zeit von der Bestellung bis zur Lieferun
 Siehe docs/architecture.md (Diagramm in der letzten Phase hinzugefügt).
 
 ## Daten
-Der Datensatz wird nicht in diesem Repository gespeichert. Siehe docs/data_acquisition.md.
+Der Datensatz wird nicht in diesem Repository gespeichert. Siehe docs/data_acquisition.md
 
 ## Notizen zur Free Edition
 serverlose Datenverarbeitung, begrenzte gleichzeitige Auftragsaufgaben. Daraus resultierende Designentscheidungen sind in docs/ dokumentiert.
