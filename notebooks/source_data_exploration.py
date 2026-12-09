@@ -7,12 +7,11 @@
 
 from pyspark.sql import functions as F
 
-from olist_pipeline.config import get_spark
+from olist_pipeline.config import RAW_FILES_PATH, get_spark
 
 spark = get_spark()
 print("Spark version:", spark.version)
-
-VOLUME_PATH = from olist_pipeline.config import RAW_FILES_PATH
+VOLUME_PATH = RAW_FILES_PATH
 
 # COMMAND ----------
 
@@ -30,7 +29,7 @@ files = (
 
 rows = files.collect()
 for row in rows:
-    print(f"{row.size_mb:>10.2f} MB  {row.modified:%Y-%m-%d %H:%M}  {row.path}")
+    print(f"{row.path} {row.size_mb:>10.2f} MB  {row.modified:%Y-%m-%d %H:%M}")
 print(f"{len(rows)} files under {VOLUME_PATH}")
 
 # COMMAND ----------
