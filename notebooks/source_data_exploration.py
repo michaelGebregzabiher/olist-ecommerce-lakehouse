@@ -35,7 +35,7 @@ files = (
 
 rows = files.collect()
 for row in rows:
-    print(f"{row.size_mb:>10.2f} MB  {row.modified:%Y-%m-%d %H:%M}  {row.path}")
+    print(f"{row.path} {row.size_mb:>10.2f} MB {row.modified:%Y-%m-%d %H:%M}")
 print(f"{len(rows)} files under {VOLUME_PATH}")
 
 csv_names = [row.path.split("/")[-1] for row in rows if row.path.endswith(".csv")]

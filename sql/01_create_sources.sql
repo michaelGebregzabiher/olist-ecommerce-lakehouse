@@ -5,7 +5,7 @@ SELECT * FROM read_files(
   '/Volumes/olistcatalog/source/myfiles/olist_orders_dataset.csv',
   format => 'csv',
   header => true,
-  schema => 'order_id string, customer_id string, order_status string, order_purchase_timestamp timestamp, order_approved_at timestamp, order_delivered_carrier_date timestamp, order_delivered_customer_date timestamp, order_estimated_delivery_date timestamp'
+  schema => 'order_id string, customer_id string, order_status string, order_purchase_timestamp string, order_approved_at string, order_delivered_carrier_date string, order_delivered_customer_date string, order_estimated_delivery_date string'
 );
 
 CREATE OR REPLACE TABLE olistcatalog.source.order_items AS
@@ -13,7 +13,7 @@ SELECT * FROM read_files(
   '/Volumes/olistcatalog/source/myfiles/olist_order_items_dataset.csv',
   format => 'csv',
   header => true,
-  schema => 'order_id string, order_item_id int, product_id string, seller_id string, shipping_limit_date timestamp, price double, freight_value double'
+  schema => 'order_id string, order_item_id string, product_id string, seller_id string, shipping_limit_date string, price string, freight_value string'
 );
 
 CREATE OR REPLACE TABLE olistcatalog.source.customers AS
@@ -21,7 +21,7 @@ SELECT * FROM read_files(
   '/Volumes/olistcatalog/source/myfiles/olist_customers_dataset.csv',
   format => 'csv',
   header => true,
-  schema => 'customer_id string, customer_unique_id string, customer_zip_code_prefix int, customer_city string, customer_state string'
+  schema => 'customer_id string, customer_unique_id string, customer_zip_code_prefix string, customer_city string, customer_state string'
 );
 
 CREATE OR REPLACE TABLE olistcatalog.source.payments AS
@@ -29,7 +29,7 @@ SELECT * FROM read_files(
   '/Volumes/olistcatalog/source/myfiles/olist_order_payments_dataset.csv',
   format => 'csv',
   header => true,
-  schema => 'order_id string, payment_sequential int, payment_type string, payment_installments int, payment_value double'
+  schema => 'order_id string, payment_sequential string, payment_type string, payment_installments string, payment_value string'
 );
 
 CREATE OR REPLACE TABLE olistcatalog.source.products AS
@@ -37,7 +37,7 @@ SELECT * FROM read_files(
   '/Volumes/olistcatalog/source/myfiles/olist_products_dataset.csv',
   format => 'csv',
   header => true,
-  schema => 'product_id string, product_category_name string, product_name_lenght int, product_description_lenght int, product_photos_qty int, product_weight_g int, product_length_cm int, product_height_cm int, product_width_cm int'
+  schema => 'product_id string, product_category_name string, product_name_lenght string, product_description_lenght string, product_photos_qty string, product_weight_g string, product_length_cm string, product_height_cm string, product_width_cm string'
 );
 
 CREATE OR REPLACE TABLE olistcatalog.source.sellers AS
@@ -45,7 +45,7 @@ SELECT * FROM read_files(
   '/Volumes/olistcatalog/source/myfiles/olist_sellers_dataset.csv',
   format => 'csv',
   header => true,
-  schema => 'seller_id string, seller_zip_code_prefix int, seller_city string, seller_state string'
+  schema => 'seller_id string, seller_zip_code_prefix string, seller_city string, seller_state string'
 );
 
 CREATE OR REPLACE TABLE olistcatalog.source.category_translation AS
@@ -61,7 +61,7 @@ SELECT * FROM read_files(
   '/Volumes/olistcatalog/source/myfiles/olist_geolocation_dataset.csv',
   format => 'csv',
   header => true,
-  schema => 'geolocation_zip_code_prefix int, geolocation_lat double, geolocation_lng double, geolocation_city string, geolocation_state string'
+  schema => 'geolocation_zip_code_prefix string, geolocation_lat string, geolocation_lng string, geolocation_city string, geolocation_state string'
 );
 
 -- Reviews: alle Spalten als Text, wie erkannt. Typen werden erst in Silver gesetzt.

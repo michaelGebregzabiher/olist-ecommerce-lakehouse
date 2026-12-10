@@ -52,7 +52,7 @@ def check_file(meta) -> dict:
     print(f"Modified : {meta.modificationTime:%Y-%m-%d %H:%M}")
 
     df = spark.read.options(**READ_OPTIONS.get(name, {})).csv(
-        f"{VOLUME_PATH}/{name}", header=True, inferSchema=True
+        f"{VOLUME_PATH}/{name}", header=True #, inferSchema=True
     )
 
     # Row count and null counts per column in a single pass
