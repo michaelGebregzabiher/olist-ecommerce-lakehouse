@@ -17,7 +17,6 @@ python scripts/run_sql.py sql/03_profiling.sql
 |---|---|---|---|---|
 | DQ-01 | geolocation | 219,500 of 791,634 rows (27.7%) are fully duplicated | Silver | open |
 | DQ-02 | orders | Missing timestamps: approved 27, carrier 363, customer 609 | Silver / Gold | open |
-<!-- DQ-02	orders	Fehlende Zeitstempel: genehmigt 27, an Versanddienstleister übergeben 363, an Kunden geliefert 609	Silver / Gold	offen -->
 | DQ-03 | products | 186 nulls in category, name length, description length, and photo count; 1 null in each dimension column | Silver | open |
 | DQ-04 | reviews | Free text contains line breaks; reading without `multiLine` and `escape` gives smaller number of rows  Source layer | resolved |
 | DQ-05 | reviews | Comment title 88.4% and comment message 58.9% empty or null | none | accepted |
@@ -37,6 +36,7 @@ python scripts/run_sql.py sql/03_profiling.sql
 
 ### DQ-02 orders: fehlende Zeitstempel
 - **Nachweis:** `source_tables_quality_checks.py`: `order_approved_at` hat 27 NULL-Werte (0,1 %), `order_delivered_carrier_date` 363 (1,8 %) und `order_delivered_customer_date` 609 (3,0 %).
+- **auf Deutsch** DQ-02	orders	Fehlende Zeitstempel: genehmigt 27, an Versanddienstleister übergeben 363, an Kunden geliefert 609	Silver / Gold	offen.
 - **Hypothese (nicht verifiziert):** Betroffen sind möglicherweise stornierte, nicht verfügbare oder noch nicht versandte beziehungsweise zugestellte Bestellungen.
 - **Zu prüfen:** `sql/03_profiling.sql`, Abfrage 1 (fehlende Lieferdaten nach `order_status`).
 - **Entscheidung:** Lieferzeit-KPIs nur für Bestellungen mit Status `delivered` berechnen.
