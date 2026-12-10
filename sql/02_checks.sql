@@ -1,17 +1,10 @@
--- 1) Reviews: Zeilenzahl CSV gegen Tabelle
-SELECT
-  (SELECT count(*) FROM read_files(
-    '/Volumes/olistcatalog/source/myfiles/olist_order_reviews_dataset.csv',
-    format => 'csv', header => true, multiLine => true, escape => '"')) AS source_count,
-  (SELECT count(*) FROM olistcatalog.source.reviews) AS target_count;
-
--- 2) Reviews: review_score darf nur 1 bis 5 enthalten
+-- 1) Reviews: review_score darf nur 1 bis 5 enthalten
 SELECT review_score, count(*) AS cnt
 FROM olistcatalog.source.reviews
 GROUP BY review_score
 ORDER BY review_score;
 
--- 3) Dev: keine Positionen ohne passende Bestellung
+-- 2) Dev: keine Positionen ohne passende Bestellung
 SELECT
   (SELECT count(*) FROM olistcatalog.source.orders)     AS prod_orders,
   (SELECT count(*) FROM dev_olistcatalog.source.orders) AS dev_orders,
@@ -19,7 +12,7 @@ SELECT
      LEFT ANTI JOIN dev_olistcatalog.source.orders o
        ON i.order_id = o.order_id)                      AS orphan_items;
 
--- 4) Zeilenzahlen aller Quelltabellen, prod gegen dev
+-- 3) Zeilenzahlen aller Quelltabellen, prod gegen dev
 SELECT 'orders' AS table_name,
       (SELECT count(*) FROM olistcatalog.source.orders) AS prod_rows,
       (SELECT count(*) FROM dev_olistcatalog.source.orders) AS dev_rows

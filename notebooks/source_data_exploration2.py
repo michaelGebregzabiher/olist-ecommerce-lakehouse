@@ -114,7 +114,6 @@ if failed:
     print(f"\nFailed files: {', '.join(failed)}")
 
 
-
 # spark = get_spark()
 # path = "/Volumes/olistcatalog/source/myfiles/olist_customers_dataset.csv"
 # df = spark.read.option("header", "true").csv(path)  # alle Spalten als Text
