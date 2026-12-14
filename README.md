@@ -6,7 +6,9 @@ Ein End-to-End-Data-Engineering-Portfolioprojekt, das mit Databricks, PySpark, D
 Wandelt den öffentlichen brasilianischen Olist-E-Commerce-Datensatz in einen vertrauenswürdigen Datensatz um Analysetabellen mit der Medallion-Architektur (Bronze, Silber, Gold).
 
 ## Geschäftsfragen
-Tagesumsatz, Top-Produkte, Stammkunden, Zeit von der Bestellung bis zur Lieferung.
+**Umsatz- und Verkaufsanalyse** – Umsatz nach Produktkategorie, Region, Seller, Zahlungsart und Zeit.
+**Logistik- und Lieferversprechen-Analyse** – Vergleich des tatsächlichen mit dem geschätzten Lieferdatum sowie Analyse von Lieferverzögerungen nach Seller und Bundesstaat.
+**Kundenzufriedenheit und Wiederkaufverhalten** – Zusammenhang zwischen Review-Score und Lieferzeit sowie RFM-Segmentierung anhand von customer_unique_id, um Wiederkäufer zu identifizieren.
 
 ## Architektur
 Siehe docs/architecture.md (Diagramm in der letzten Phase hinzugefügt).

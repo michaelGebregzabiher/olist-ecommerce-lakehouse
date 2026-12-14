@@ -2,7 +2,7 @@ import sys
 import time
 from pathlib import Path
 
-from olist_pipeline.config import get_spark
+from olist_pipeline.config import CATALOG, get_spark
 
 QUERY_KEYWORDS = ("SELECT", "WITH", "SHOW", "DESCRIBE")
 
@@ -55,7 +55,7 @@ def main(path: str) -> None:
         print(f"[{i}/{len(statements)}] {label}", flush=True)
         start = time.perf_counter()
         try:
-            result = spark.sql(statement)
+            result = spark.sql(statement.replace("{catalog}", CATALOG))
             if returns_rows(statement):
                 result.show(n=100, truncate=False)
         except Exception as exc:

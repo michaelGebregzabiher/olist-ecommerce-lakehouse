@@ -80,7 +80,7 @@ def check_table(table_name: str) -> dict:
         )
 
     duplicates = rows - df.dropDuplicates().count()
-    print(f"Fully duplicated rows: {duplicates:,}")
+    print(f"Fully duplicated rows: {duplicates:,}") #1. zählt wie viele überflüssige (zusätzliche) Zeilen entfernt werden müssten, um die Tabelle komplett zu deduplizieren.
 
     if SHOW_SUMMARY:
         df.summary().show(truncate=40)

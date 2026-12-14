@@ -32,7 +32,7 @@ python scripts/run_sql.py sql/03_profiling.sql
 - **Nachweis:** `source_tables_quality_checks.py`: 219.500 vollständig duplizierte Zeilen von 791.634 (27,7 %).
 - **Auswirkung:** Joins über das PLZ-Präfix können Kunden- und Verkäuferzeilen vervielfachen. (custmer and seller rows will be impacted )
 - **Zu prüfen:** `sql/03_profiling.sql`, Abfrage 3 (Zeilen je PLZ-Präfix).
-- **Entscheidung:** Eine Zeile je PLZ-Präfix in Silver; Breiten- und Längengrad mitteln(average of latitude and longitude).
+- **Entscheidung:** Eine Zeile je PLZ-Präfix in Silver; Breiten- und Längengrad mitteln(average of latitude and longitude). wird aber von Business Perspektive mit den Fachbereichen geforscht.
 
 ### DQ-02 orders: fehlende Zeitstempel
 - **Nachweis:** `source_tables_quality_checks.py`: `order_approved_at` hat 27 NULL-Werte (0,1 %), `order_delivered_carrier_date` 363 (1,8 %) und `order_delivered_customer_date` 609 (3,0 %).
@@ -72,3 +72,16 @@ python scripts/run_sql.py sql/03_profiling.sql
 - **Entscheidung:** Ebene und Regel
 - **Umgesetzt in:** Funktion und Test (falls implementiert)
 ```
+
+## Business Data Profiling – PROD
+2.997
+Wiederkehrende Kunden
+
+1.278
+Bestellungen mit mehreren Sellern
+
+547
+Bestellungen mit mehreren Reviews
+
+23
+Auffällige Lieferzeitpunkte
