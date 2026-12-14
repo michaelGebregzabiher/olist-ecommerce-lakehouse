@@ -7,13 +7,14 @@ GROUP BY order_status
 ORDER BY orders DESC;
 
 -- 2) Bestellungen mit mehr als einem Seller
+with multiple_sellers AS (
+  SELECT order_id, count(DISTINCT seller_id) AS sellers
+  FROM dev_olistcatalog.source.order_items
+  GROUP BY order_id
+)
 SELECT count(*) AS orders_total,
        count_if(sellers > 1) AS orders_with_multiple_sellers
-FROM (
-  SELECT order_id, count(DISTINCT seller_id) AS sellers
-  FROM {catalog}.source.order_items
-  GROUP BY order_id
-);
+FROM multiple_sellers
 
 -- 3) Bestellungen mit mehr als einer Bewertung
 SELECT count(*) AS orders_with_reviews,

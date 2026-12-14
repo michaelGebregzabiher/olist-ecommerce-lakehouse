@@ -77,11 +77,11 @@ SELECT * FROM read_files(
   schema => 'review_id string, order_id string, review_score string, review_comment_title string, review_comment_message string, review_creation_date string, review_answer_timestamp string'
 );
 
--- ============ Teil B: Dev-Stichprobe (ca. 20 %, konsistent, Werte unveraendert) ============
+-- ============ Teil B: Dev-Stichprobe (ca. 60 %, konsistent, Werte unveraendert) ============
 
 CREATE OR REPLACE TABLE dev_olistcatalog.source.orders AS
 SELECT * FROM olistcatalog.source.orders
-WHERE pmod(hash(order_id), 5) = 0;
+WHERE pmod(hash(order_id), 2) = 0;
 
 CREATE OR REPLACE TABLE dev_olistcatalog.source.order_items AS
 SELECT i.* FROM olistcatalog.source.order_items i

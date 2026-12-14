@@ -74,14 +74,10 @@ python scripts/run_sql.py sql/03_profiling.sql
 ```
 
 ## Business Data Profiling – PROD
-2.997
-Wiederkehrende Kunden
+2.997 Wiederkehrende Kunden
 
-1.278
-Bestellungen mit mehreren Sellern
+1.278 Bestellungen mit mehreren Sellern
 
-547
-Bestellungen mit mehreren Reviews
+547 Bestellungen mit mehreren Reviews
 
-23
-Auffällige Lieferzeitpunkte
+23 Auffällige Lieferzeitpunkte

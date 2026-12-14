@@ -4,7 +4,7 @@
 
 Code is written in VS Code, run against Databricks serverless compute via
 Databricks Connect, versioned in GitHub (manual push) and deployed to the
-workspace with Declarative Automation Bundles. Data lives in Unity Catalog
+workspace with Declarative Automation Bundles. Data lives in managed Unity Catalog Volume
 and follows the Medallion Architecture.
 
 ```mermaid
@@ -47,7 +47,7 @@ flowchart LR
 ## Design decisions
 
 - Development runs go through Databricks Connect; there is no Databricks Git folder. The workspace receives code only through bundle deployment.
-- Source and sample data come from `dev_olistcatalog.dev_olistschema`; no data is committed to the repo.
+- Isolation-/Reproduzierbarkeits-Maßnahme: Source and sample data come from `olistcatalog.source` und `dev_olistcatalog.source`respectively.I develop against dev_olistcatalog, without touching any production tables.
 - Catalog and schema names come from configuration (`config.py`), not from hard-coded strings.
 - Transformation logic sits in plain PySpark functions; pipeline files only wire them to tables.
 - Unit tests run without Spark; tests that need a workspace are marked `integration`.

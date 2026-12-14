@@ -231,3 +231,5 @@ myvenv/
 dat/**
 !data/**/
 !**/.gitkeep/
+
+meine_notizen.md
