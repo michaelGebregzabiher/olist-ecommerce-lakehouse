@@ -11,7 +11,7 @@ Wandelt den öffentlichen brasilianischen Olist-E-Commerce-Datensatz in einen ve
 **Kundenzufriedenheit und Wiederkaufverhalten** – Zusammenhang zwischen Review-Score und Lieferzeit sowie RFM-Segmentierung anhand von customer_unique_id, um Wiederkäufer zu identifizieren.
 
 ## Architektur
-Siehe docs/architecture.md (Diagramm in der letzten Phase hinzugefügt).
+Siehe docs/architecture.md
 
 ## Daten
 Der Datensatz wird nicht in diesem Repository gespeichert. Siehe docs/data_acquisition.md
