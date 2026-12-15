@@ -33,6 +33,7 @@ Die databricks.yml ist bereits für Development konfiguriert. Der aktuelle Forts
 - [x] Unity Catalog Volumes konfiguriert
 - [x] Bronze-, Silver- und Gold-Tabellen erstellt
 - [x] Datenexploration der Quell- und Stichprobendaten durchgeführt
+- [x] Ein Architekturbaustein wurde praktisch validiert – die Gesamtumstellung ist aber noch geplant, nicht abgeschlossen.
 - [ ] Lokale Transformationstests mit pytest
 - [ ] GitHub Actions CI stabilisiert
 - [ ] Automatisiertes CD-Deployment implementiert
