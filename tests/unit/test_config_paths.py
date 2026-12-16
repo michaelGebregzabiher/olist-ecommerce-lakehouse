@@ -6,7 +6,7 @@ import pytest
 def _load(monkeypatch, env):
     monkeypatch.setenv("OLIST_ENV", env)
     monkeypatch.delenv("OLIST_CATALOG", raising=False)
-    import olist_pipeline.config as config
+    from olist_pipeline import config
 
     return importlib.reload(config)
 
