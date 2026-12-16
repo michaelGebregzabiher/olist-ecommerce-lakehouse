@@ -6,16 +6,39 @@ Ein End-to-End-Data-Engineering-Portfolioprojekt, das mit Databricks, PySpark, D
 Wandelt den öffentlichen brasilianischen Olist-E-Commerce-Datensatz in einen vertrauenswürdigen Datensatz um Analysetabellen mit der Medallion-Architektur (Bronze, Silber, Gold).
 
 ## Geschäftsfragen
-**Umsatz- und Verkaufsanalyse** – Umsatz nach Produktkategorie, Region, Seller, Zahlungsart und Zeit.
-**Logistik- und Lieferversprechen-Analyse** – Vergleich des tatsächlichen mit dem geschätzten Lieferdatum sowie Analyse von Lieferverzögerungen nach Seller und Bundesstaat.
+## Geschäftsfragen
 
-**Kundenzufriedenheit und Wiederkaufverhalten** – Zusammenhang zwischen Review-Score und Lieferzeit sowie RFM-Segmentierung anhand von customer_unique_id, um Wiederkäufer zu identifizieren.
+### Umsatz- und Verkaufsanalyse
+* Wie entwickelt sich der Umsatz über die Zeit?
+* Wie verteilt sich der Umsatz nach Produktkategorie?
+* Wie verteilt sich der Umsatz nach Region?
+* Welche Seller generieren den höchsten Umsatz?
+* Welche Zahlungsarten werden am häufigsten genutzt und tragen am meisten zum Umsatz bei?
 
-## Architektur
-Siehe docs/architecture.md
+### Logistik- und Lieferversprechen-Analyse
+* Wie weicht das tatsächliche Lieferdatum vom geschätzten Lieferdatum ab?
+* Bei welchen Sellern treten die häufigsten oder längsten Lieferverzögerungen auf?
+* In welchen Bundesstaaten gibt es die meisten Lieferverzögerungen?
+
+### Kundenzufriedenheit und Wiederkaufverhalten
+* Welcher Zusammenhang besteht zwischen der Lieferzeit und dem Review-Score?
+* Wie lassen sich Kunden anhand von `customer_unique_id` mittels RFM-Analyse segmentieren, um Wiederkäufer zu identifizieren?
 
 ## Daten
 Der Datensatz wird nicht in diesem Repository gespeichert. Siehe docs/data_acquisition.md
+
+##Source Data Preparation
+Die originalen Olist-CSV-Dateien liegen im PROD-Volume. Mit scripts/make_dev_sample.py wird daraus eine reproduzierbare 75-%-Stichprobe für die DEV-Umgebung erstellt. Zusammengehörige Datensätze werden gemeinsam ausgewählt, um die referenzielle Integrität zu erhalten. Alle Werte bleiben zunächst im Textformat.
+
+### Warum ein separates DEV-Dataset?
+- **Umgebungsisolation**: Verhindert unbeabsichtigte Änderungen an den Produktionsdaten.
+- **Datensicherheit**: Beschränkt den Zugriff auf die Originaldaten.
+- **Ressourcenschonung**: Kleinere Datenmengen ermöglichen schnellere und kostengünstigere Tests.
+- **Reproduzierbarkeit**: Die deterministische Stichprobe liefert bei jedem Durchlauf dieselben Ergebnisse.
+- **Datenkonsistenz**: Zusammengehörige Datensätze bleiben durch die Auswahl anhand ihrer Beziehungen erhalten.
+
+## Architektur
+Siehe docs/architecture.md
 
 ## Notizen zur Free Edition
 serverlose Datenverarbeitung, begrenzte gleichzeitige Auftragsaufgaben. Daraus resultierende Designentscheidungen sind in docs/ dokumentiert.

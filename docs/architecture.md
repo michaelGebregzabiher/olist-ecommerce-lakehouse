@@ -1,11 +1,8 @@
-# Architecture
+# Architektur
 
-## Overview
+## Überblick
 
-Code is written in VS Code, run against Databricks serverless compute via
-Databricks Connect, versioned in GitHub (manual push) and deployed to the
-workspace with Declarative Automation Bundles. Data lives in managed Unity Catalog Volume
-and follows the Medallion Architecture.
+Der Code wird in VS Code entwickelt und über Databricks Connect auf Databricks Serverless Compute ausgeführt. Die Versionsverwaltung erfolgt über GitHub (manueller Push). Das Deployment in den Databricks Workspace erfolgt mit Declarative Automation Bundles. Die Daten werden in Unity Catalog Volumes gespeichert und folgen der Medallion-Architektur.
 
 ```mermaid
 flowchart LR
@@ -34,24 +31,42 @@ flowchart LR
     raw --> b
 ```
 
-## Responsibilities
+## Aufgaben der Komponenten
 
-| Component | Role |
+| Komponente | Aufgabe |
 |---|---|
-| VS Code | Write code and tests, run code on serverless via Databricks Connect |
-| GitHub | Source of truth, pull requests |
-| GitHub Actions | Lint and unit tests (no Spark, no Databricks access) |
-| Declarative Automation Bundles | Deploy jobs and pipelines to the workspace per target (dev, prod) |
-| Unity Catalog | Governed storage for source data and the medallion layers |
+| VS Code | Entwicklung von Code und Tests sowie Ausführung über Databricks Connect |
+| GitHub | Zentrale Codeverwaltung und Pull Requests |
+| GitHub Actions | Code-Qualitätsprüfung und Unit-Tests (ohne Spark oder Databricks-Zugriff) |
+| Declarative Automation Bundles | Deployment von Jobs und Pipelines für DEV und PROD |
+| Unity Catalog | Kontrollierte Speicherung der Quelldaten und Medallion-Schichten |
 
-## Design decisions
+## Architekturentscheidungen
 
-- Development runs go through Databricks Connect; there is no Databricks Git folder. The workspace receives code only through bundle deployment.
-- Isolation-/Reproduzierbarkeits-Maßnahme: Source and sample data come from `olistcatalog.source` und `dev_olistcatalog.source`respectively.I develop against dev_olistcatalog, without touching any production tables.
+- Entwicklung und Tests erfolgen über Databricks Connect. Code gelangt ausschließlich über das Bundle-Deployment in den Workspace.
+- Umgebungsisolation: PROD- und DEV-Daten liegen getrennt in /Volumes/olistcatalog/source/myfiles und /Volumes/dev_olistcatalog/source/myfiles. Die Entwicklung erfolgt ausschließlich mit DEV-Daten, ohne die PROD-Dateien zu verändern.
+- Zentrale Konfiguration: Die Umgebung (dev oder prod), der zugehörige Catalog sowie die Schema-Namen werden zentral in config.py definiert und können über Umgebungsvariablen angepasst werden. Dadurch werden Umgebungswechsel ermöglicht, ohne Namen fest im Code zu hinterlegen. Die PROD-Quelldateien werden über einen zentral konfigurierten Volume-Pfad eingelesen.
+- Die Transformationslogik liegt in eigenständigen PySpark-Funktionen. Pipeline-Dateien verknüpfen diese mit den Tabellen.
+- Unit-Tests laufen ohne Spark. Tests mit Workspace-Abhängigkeiten werden als integration gekennzeichnet.
+- Der Push zu GitHub erfolgt manuell. Das Deployment ist ein separater, expliziter Schritt.
 
-[Prod-Volume: flache CSVs] ──(75% Sample + coalesce(1))──► [Dev-Volume: Unterordner mit CSVs]
+### Vorbereitung der Quelldaten und Umgebungsisolation
+Die originalen Olist-CSV-Dateien liegen im PROD-Volume: /Volumes/olistcatalog/source/myfiles/
 
-- Catalog and schema names come from configuration (`config.py`), not from hard-coded strings.
-- Transformation logic sits in plain PySpark functions; pipeline files only wire them to tables.
-- Unit tests run without Spark; tests that need a workspace are marked `integration`.
-- Pushing to GitHub is manual by choice; deployment is a separate, explicit step.
+Für DEV wird mit scripts/make_dev_sample.py eine reproduzierbare 75-%-Stichprobe erstellt und separat gespeichert: /Volumes/dev_olistcatalog/source/myfiles/
+
+**Stichprobenstrategie**
+
+Die Auswahl erfolgt deterministisch anhand von order_id:
+
+pmod(hash(order_id), 4) < 3
+
+Zugehörige Datensätze aus abhängigen Tabellen werden entsprechend übernommen. Geodaten werden auf relevante Postleitzahlbereiche beschränkt, die Kategorieübersetzung vollständig kopiert. So bleibt die referenzielle Integrität möglichst erhalten.
+
+**Reproduzierbarkeit und Validierung**
+
+Das Skript überschreibt die DEV-Stichprobe, liest die Dateien erneut ein und vergleicht sie mit den entsprechenden PROD-Daten. Zusätzlich prüft es verwaiste Datensätze. Die erwartete Kontrollzahl beträgt 49.629 Bestellungen; Abweichungen werden als Warnung gemeldet.
+
+**Isolation und Datensicherheit**
+
+DEV verwendet ein separates Dataset statt der Originaldateien. Das reduziert das Risiko unbeabsichtigter Änderungen und hält Entwicklungs- und Produktionsdaten getrennt. PROD bleibt unverändert und die maßgebliche Datenquelle.
