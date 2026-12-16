@@ -8,6 +8,7 @@ Wandelt den öffentlichen brasilianischen Olist-E-Commerce-Datensatz in einen ve
 ## Geschäftsfragen
 **Umsatz- und Verkaufsanalyse** – Umsatz nach Produktkategorie, Region, Seller, Zahlungsart und Zeit.
 **Logistik- und Lieferversprechen-Analyse** – Vergleich des tatsächlichen mit dem geschätzten Lieferdatum sowie Analyse von Lieferverzögerungen nach Seller und Bundesstaat.
+
 **Kundenzufriedenheit und Wiederkaufverhalten** – Zusammenhang zwischen Review-Score und Lieferzeit sowie RFM-Segmentierung anhand von customer_unique_id, um Wiederkäufer zu identifizieren.
 
 ## Architektur
