@@ -6,7 +6,6 @@ Ein End-to-End-Data-Engineering-Portfolioprojekt, das mit Databricks, PySpark, D
 Wandelt den öffentlichen brasilianischen Olist-E-Commerce-Datensatz in einen vertrauenswürdigen Datensatz um Analysetabellen mit der Medallion-Architektur (Bronze, Silber, Gold).
 
 ## Geschäftsfragen
-## Geschäftsfragen
 
 ### Umsatz- und Verkaufsanalyse
 * Wie entwickelt sich der Umsatz über die Zeit?
@@ -27,7 +26,7 @@ Wandelt den öffentlichen brasilianischen Olist-E-Commerce-Datensatz in einen ve
 ## Daten
 Der Datensatz wird nicht in diesem Repository gespeichert. Siehe docs/data_acquisition.md
 
-##Source Data Preparation
+## Source Data Preparation
 Die originalen Olist-CSV-Dateien liegen im PROD-Volume. Mit scripts/make_dev_sample.py wird daraus eine reproduzierbare 75-%-Stichprobe für die DEV-Umgebung erstellt. Zusammengehörige Datensätze werden gemeinsam ausgewählt, um die referenzielle Integrität zu erhalten. Alle Werte bleiben zunächst im Textformat.
 
 ### Warum ein separates DEV-Dataset?
