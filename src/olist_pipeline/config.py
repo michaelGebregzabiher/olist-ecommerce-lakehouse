@@ -21,6 +21,8 @@ META_SCHEMA = "meta"
 
 # Volume of the current environment (dev or prod)
 RAW_FILES_PATH = f"/Volumes/{CATALOG}/{SOURCE_SCHEMA}/myfiles"
+# Auto Loader schema/checkpoint state (volume `<catalog>.meta.checkpoints`, created by run_bronze.py)
+CHECKPOINT_ROOT = f"/Volumes/{CATALOG}/{META_SCHEMA}/checkpoints"
 # The original CSVs always live in the prod volume, whatever OLIST_ENV is.
 PROD_RAW_FILES_PATH = "/Volumes/olistcatalog/source/myfiles"
 
