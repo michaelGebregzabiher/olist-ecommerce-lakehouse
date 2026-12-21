@@ -39,15 +39,15 @@ Die originalen Olist-CSV-Dateien liegen im PROD-Volume. Mit scripts/make_dev_sam
 ## Architektur
 Siehe docs/architecture.md
 
-## Notizen zur Free Edition
+**Notizen zur Free Edition**
 serverlose Datenverarbeitung, begrenzte gleichzeitige Auftragsaufgaben. Daraus resultierende Designentscheidungen sind in docs/ dokumentiert.
 
 Python 3.12 wird als kompatible Version für Databricks Connect (serverles compute version 4) verwendet.
 
 Die databricks.yml ist bereits für Development konfiguriert. Der aktuelle Fortschritt wird gerade aufgebaut…
 
+### Project Progress
 ```markdown
-## Project Progress
 
 - [x] Repository-Struktur erstellt
 - [x] Lokale Entwicklungsumgebung mit dem serverlosen Databricks-Workspace verbunden

@@ -81,3 +81,9 @@ python scripts/run_sql.py sql/03_profiling.sql
 547 Bestellungen mit mehreren Reviews
 
 23 Auffällige Lieferzeitpunkte
+
+
+#Note zu den Teimstamp dtype in dieser Dataset:
+Die Zeitstempel stennen aus der CSV als brasilianische Lokalzeiten ohne Zeitzone — cast(... AS timestamp) interpretiert sie in der Session-Zeitzone (hier UTC). Für Analyse-Zwecke ("Stunde des Tages") ist das korrekt; nur solltest du es dokumentieren, damit die Stundenverteilung nicht später als "UTC-Fehler" missverstanden wird.
+
+"Abend" ist je nach Zeitzone eine andere Menge — Berlin-Abend = 17:00–21:00 Uhr brasilianische Zeit.
