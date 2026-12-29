@@ -57,8 +57,8 @@ Die databricks.yml ist bereits für Development konfiguriert. Der aktuelle Forts
 - [x] Bronze-, Silver- und Gold-Tabellen erstellt
 - [x] Datenexploration der Quell- und Stichprobendaten durchgeführt
 - [x] Ein Architekturbaustein wurde praktisch validiert – die Gesamtumstellung ist aber noch geplant, nicht abgeschlossen.
-- [ ] Lokale Transformationstests mit pytest
-- [ ] GitHub Actions CI stabilisiert
+- [x] GitHub Actions CI stabilisiert
+- [x] Lokale Transformationstests mit pytest (in progress)
 - [ ] Automatisiertes CD-Deployment implementiert
 - [ ] Konfiguration des Databricks Asset Bundles für Staging und Production erweitert
 
