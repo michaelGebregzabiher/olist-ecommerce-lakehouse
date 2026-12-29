@@ -10,8 +10,8 @@ current state. Resolving several file versions of the same key is a Silver task.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable
 
 TableRef = Callable[[str], str]  # table name -> fully qualified bronze table
 
