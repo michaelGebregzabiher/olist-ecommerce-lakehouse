@@ -48,40 +48,53 @@ def evaluate(kind: str, value: int | None) -> str:
 def _n(col: str) -> str:
     return f"nullif(trim({col}), '')"
 
+
 def _ts(col: str) -> str:
     return f"try_cast({_n(col)} AS timestamp)"
+
 
 def _dec(col: str) -> str:
     return f"try_cast({_n(col)} AS decimal(10,2))"
 
+
 def _int(col: str) -> str:
     return f"try_cast({_n(col)} AS int)"
 
-#----sicherzustellen, dass Schlüsselspalten vollständig und eindeutig sind.----
+
 def _count(ref: str, where: str) -> str:
     return f"SELECT count(*) FROM {ref} WHERE {where}"
 
-def _key_not_null(table: str, ref: str, cols: tuple[str, ...]) -> Check:      #prüft, ob Schlüsselwerte fehlen.
+
+def _key_not_null(table: str, ref: str, cols: tuple[str, ...]) -> Check:
     where = " OR ".join(f"{_n(c)} IS NULL" for c in cols)
-    return Check(f"{table}.key_not_null", table, "zero",          #Das erwartete Ergebnis ist 0, sonst FAIL.Es dürfen keine Datensätze mit fehlenden Schlüsselwerten existieren.
+    return Check(f"{table}.key_not_null", table, "zero",
                  f"rows with empty key ({', '.join(cols)})", _count(ref, where))
 
-def _key_unique(table: str, ref: str, cols: tuple[str, ...]) -> Check:        #prüft, ob Schlüsselwerte doppelt vorkommen.
-    c = ", ".join(cols)
-    return Check(f"{table}.key_unique", table, "zero", f"duplicate keys ({c})",
-                 f"SELECT count(*) FROM (SELECT {c} FROM {ref} GROUP BY {c} "
-                 f"HAVING count(*) > 1) AS d")
-                 
+
+def _groups_with(ref: str, cols: tuple[str, ...], having: str) -> str:
+    """Count key groups that satisfy `having`. Keys are trimmed, rows with an empty key
+    are left out (key_not_null reports those), so each check reports one problem."""
+    keys = ", ".join(f"trim({c})" for c in cols)
+    non_empty = " AND ".join(f"{_n(c)} IS NOT NULL" for c in cols)
+    return (f"SELECT count(*) FROM (SELECT {keys} FROM {ref} WHERE {non_empty} "
+            f"GROUP BY {keys} HAVING {having}) AS d")
+
+
+def _key_unique(table: str, ref: str, cols: tuple[str, ...]) -> Check:
+    return Check(f"{table}.key_unique", table, "zero",
+                 f"duplicate keys ({', '.join(cols)})", _groups_with(ref, cols, "count(*) > 1"))
+
+
 def _orphans(check_id: str, table: str, kind: str, desc: str,
              child: str, ccol: str, parent: str, pcol: str) -> Check:
     return Check(check_id, table, kind, desc,
                  f"SELECT count(*) FROM {child} c LEFT ANTI JOIN {parent} p "
                  f"ON trim(c.{ccol}) = trim(p.{pcol})")
 
-def _dups(check_id: str, table: str, desc: str, ref: str, cols: str) -> Check:
-    return Check(check_id, table, "info", desc,
-                 f"SELECT count(*) FROM (SELECT {cols} FROM {ref} GROUP BY {cols} "
-                 f"HAVING count(*) > 1) AS d")
+
+def _dups(check_id: str, table: str, desc: str, ref: str, cols: tuple[str, ...]) -> Check:
+    return Check(check_id, table, "info", desc, _groups_with(ref, cols, "count(*) > 1"))
+
 
 def sql_checks(t: TableRef) -> list[Check]:
     o, i, p, r = t("orders"), t("order_items"), t("payments"), t("reviews")
@@ -134,8 +147,7 @@ def sql_checks(t: TableRef) -> list[Check]:
               _count(i, f"{_dec('price')} <= 0")),
         Check("orders.multi_seller_orders", "order_items", "info",
               "orders with items from more than one seller",
-              f"SELECT count(*) FROM (SELECT order_id FROM {i} GROUP BY order_id "
-              f"HAVING count(DISTINCT seller_id) > 1) AS d"),
+              _groups_with(i, ("order_id",), "count(DISTINCT trim(seller_id)) > 1")),
         # ---- payments ---------------------------------------------------------------
         _key_not_null("payments", p, ("order_id", "payment_sequential")),
         _key_unique("payments", p, ("order_id", "payment_sequential")),
@@ -149,8 +161,7 @@ def sql_checks(t: TableRef) -> list[Check]:
               _count(p, f"{_int('payment_installments')} = 0")),
         Check("payments.multi_payment_orders", "payments", "info",
               "orders with more than one payment row",
-              f"SELECT count(*) FROM (SELECT order_id FROM {p} GROUP BY order_id "
-              f"HAVING count(*) > 1) AS d"),
+              _groups_with(p, ("order_id",), "count(*) > 1")),
         # ---- reviews ----------------------------------------------------------------
         Check("reviews.score_range", "reviews", "zero", "review_score is not an integer 1-5",
               _count(r, f"{_int('review_score')} IS NULL "
@@ -158,11 +169,12 @@ def sql_checks(t: TableRef) -> list[Check]:
         _orphans("reviews.orphan_orders", "reviews", "zero",
                  "reviews without order", r, "order_id", o, "order_id"),
         _dups("reviews.duplicate_review_ids", "reviews",
-              "review_id that appears more than once", r, "review_id"),
+              "review_id that appears more than once", r, ("review_id",)),
         _dups("reviews.duplicate_review_order_pairs", "reviews",
-              "(review_id, order_id) pairs that appear more than once", r, "review_id, order_id"),
+              "(review_id, order_id) pairs that appear more than once", r,
+              ("review_id", "order_id")),
         _dups("reviews.multi_review_orders", "reviews",
-              "orders with more than one review row", r, "order_id"),
+              "orders with more than one review row", r, ("order_id",)),
         Check("reviews.answer_before_creation", "reviews", "info",
               "review answered before it was created",
               _count(r, f"{_ts('review_answer_timestamp')} < {_ts('review_creation_date')}")),
@@ -174,11 +186,11 @@ def sql_checks(t: TableRef) -> list[Check]:
               _count(c, "length(trim(customer_zip_code_prefix)) < 5")),
         Check("customers.distinct_persons", "customers", "info",
               "distinct customer_unique_id (real persons)",
-              f"SELECT count(DISTINCT customer_unique_id) FROM {c}"),
+              f"SELECT count(DISTINCT trim(customer_unique_id)) FROM {c} "
+              f"WHERE {_n('customer_unique_id')} IS NOT NULL"),
         Check("customers.repeat_persons", "customers", "info",
               "persons with more than one customer_id (repeat buyers)",
-              f"SELECT count(*) FROM (SELECT customer_unique_id FROM {c} "
-              f"GROUP BY customer_unique_id HAVING count(*) > 1) AS d"),
+              _groups_with(c, ("customer_unique_id",), "count(*) > 1")),
         Check("customers.zip_without_geolocation", "customers", "info",
               "distinct customer zip prefixes missing in geolocation",
               f"SELECT count(DISTINCT trim(c.customer_zip_code_prefix)) FROM {c} c "

@@ -68,8 +68,11 @@ def reconcile(spark, name: str) -> Result:
     """Bronze row count must equal the row count of the source file(s) read again."""
     options = SOURCE_FILES[name].read_options
     in_files = (
-        spark.read.format("csv").option("header", "true").options(**options)
-        .load(source_path(name)).count()
+        spark.read.format("csv")
+        .option("header", "true")
+        .options(**options)
+        .load(source_path(name))
+        .count()
     )
     in_bronze = spark.table(_bronze(name)).count()
     return _res(f"{name}.reconcile_files", name, "zero",
